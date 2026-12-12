@@ -690,6 +690,14 @@ img[data-img="anniv_cert"]{object-position:50% 30%}
         <img data-img="g6" src="images/g6.jpg" alt="Flowers and program from the five-year celebration" loading="lazy">
         <img data-img="g7" src="images/g7.jpg" alt="Packed bags of food ready to give out" loading="lazy">
         <img data-img="g8" src="images/g8.jpg" alt="Packed meals with fruit and snacks" loading="lazy">
+        <img data-img="g9" src="images/g9.jpg" alt="Board members receiving a certificate at the five-year celebration" loading="lazy">
+        <img data-img="g10" src="images/g10.jpg" alt="Award honorees on stage at the Celebrate Sunnyvale event" loading="lazy">
+        <img data-img="g11" src="images/g11.jpg" alt="HHSV team at the Celebrate Sunnyvale awards event" loading="lazy">
+        <img data-img="g12" src="images/g12.jpg" alt="HHSV supporters together at a community dinner" loading="lazy">
+        <img data-img="g13" src="images/g13.jpg" alt="Invitation to the Sunnyvale Chamber of Commerce Celebrate Sunnyvale event" loading="lazy">
+        <img data-img="g14" src="images/g14.jpg" alt="Volunteer sharing information with families at a community fair" loading="lazy">
+        <img data-img="g15" src="images/g15.jpg" alt="HHSV booth with banner at an outdoor community event" loading="lazy">
+        <img data-img="g16" src="images/g16.jpg" alt="Children making cards for neighbors in need" loading="lazy">
       </div>
     </div>
   </section>
@@ -848,7 +856,7 @@ img[data-img="anniv_cert"]{object-position:50% 30%}
 (function(){
   /* ----- images ----- */
   var IMGS={"anniv_cert": "images/anniv_cert.jpg", "anniv_stage": "images/anniv_stage.jpg", "award": "images/award.jpg", "bags": "images/bags.jpg", "founders": "images/founders.jpg", "group": "images/group.jpg", "kitchen": "images/kitchen.jpg", "logo": "images/logo.png", "serve": "images/serve.jpg", "team": "images/team.jpg", "volunteers": "images/volunteers.jpg", "g1": "images/g1.jpg", "g2": "images/g2.jpg", "g3": "images/g3.jpg", "g4": "images/g4.jpg", "g5": "images/g5.jpg", "g6": "images/g6.jpg", "g7": "images/g7.jpg", "g8": "images/g8.jpg"};
-  document.querySelectorAll('[data-img]').forEach(function(im){im.src=IMGS[im.dataset.img]});
+  document.querySelectorAll('[data-img]').forEach(function(im){if(IMGS[im.dataset.img])im.src=IMGS[im.dataset.img]});
 
   /* ----- theme ----- */
   var root=document.documentElement, pop=document.getElementById('themePop'), tb=document.getElementById('themeBtn');
