@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helping Hands Silicon Valley</title>
+<meta name="description" content="Helping Hands Silicon Valley helps neighbors who are homeless, or about to lose their home, with food, supplies and a path to a safe place to live. Over 90% of all funds go to helping clients.">
+<link rel="icon" href="images/logo.png">
+<meta name="color-scheme" content="light dark">
+<style>
+/* ---------- Themes ---------- */
+:root,[data-theme="classic"]{
+  --bg:#ffffff;--surface:#ffffff;--soft:#f4f5f7;--ink:#222a33;--muted:#5a636e;--line:#e1e4e8;
+  --primary:#2c4a68;--primary-ink:#ffffff;--primary-hover:#223a52;
+  --accent:#6f8aa5;--deep:#1e2f42;--hero-shade:rgba(20,28,38,.6);--cta:#2c4a68;
+}
+[data-theme="sage"]{
+  --bg:#fbfcfb;--surface:#ffffff;--soft:#eff4f1;--ink:#1b2621;--muted:#536159;--line:#dde6e0;
+  --primary:#3b5c52;--primary-ink:#ffffff;--primary-hover:#2e4840;
+  --accent:#7f998f;--deep:#24372f;--hero-shade:rgba(14,30,24,.58);--cta:#2f5d4e;
+}
+[data-theme="warm"]{
+  --bg:#fdfbf8;--surface:#ffffff;--soft:#f5efe7;--ink:#2a2119;--muted:#62574c;--line:#ebe2d6;
+  --primary:#5e4a3a;--primary-ink:#ffffff;--primary-hover:#4a3a2d;
+  --accent:#9c8670;--deep:#3a2e25;--hero-shade:rgba(30,24,18,.6);--cta:#5e4a3a;
+}
+[data-theme="dark"]{--bg:#12161c;--surface:#1a2028;--soft:#212833;--ink:#eef1f4;--muted:#aab3be;--line:#2e3743;--primary:#a9bfd6;--primary-ink:#111a24;--primary-hover:#c3d3e4;--accent:#7d97b2;--deep:#0b1017;--hero-shade:rgba(5,10,18,.62);--cta:#2c4a68;}
+@media (prefers-color-scheme: dark){
+  [data-theme="system"]{--bg:#12161c;--surface:#1a2028;--soft:#212833;--ink:#eef1f4;--muted:#aab3be;--line:#2e3743;--primary:#a9bfd6;--primary-ink:#111a24;--primary-hover:#c3d3e4;--accent:#7d97b2;--deep:#0b1017;--hero-shade:rgba(5,10,18,.62);--cta:#2c4a68;}
+}
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);transition:background .25s,color .25s}
+img{max-width:100%;display:block}
+a{color:var(--primary)}
+h1,h2,h3{line-height:1.18;margin:0 0 .5em;letter-spacing:-.005em;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700}
+h1{font-size:clamp(34px,4.6vw,58px)}
+h2{font-size:clamp(27px,3vw,38px)}
+h3{font-size:21px;font-family:inherit;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section.block{padding:72px 0}
+.soft{background:var(--soft)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lead{font-size:20px;color:var(--muted);max-width:720px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--surface);padding:10px 14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.draft{background:#2b2b2b;color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:6px;font-weight:650;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{filter:brightness(1.05)}
+.btn-primary{background:var(--primary);color:var(--primary-ink)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-ghost{background:transparent;color:var(--primary);border-color:var(--primary)}
+.btn-light{background:#fff;color:#1f2328}
+.btn-outline-light{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.85)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;margin-right:auto;border-radius:10px;padding:4px 8px}
+.brand img{height:42px;width:auto}
+[data-theme="dark"] .brand{background:#fff}
+@media (prefers-color-scheme: dark){[data-theme="system"] .brand{background:#fff}}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:650;font-size:16px}
+nav.tabs a:hover{background:var(--soft)}
+nav.tabs a[aria-current="page"]{color:var(--primary);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+.head-cta{min-height:44px;padding:8px 18px;font-size:15px}
+.theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.menu-btn{display:none}
+.theme-pop{position:absolute;right:24px;top:72px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);width:250px;display:none}
+.theme-pop.open{display:block}
+.theme-pop p{font-size:14px;font-weight:700;margin:0 0 8px;color:var(--muted)}
+.theme-opt{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;border-radius:10px;cursor:pointer;text-align:left}
+.theme-opt:hover{background:var(--soft)}
+.theme-opt[aria-checked="true"]{background:var(--soft);font-weight:750}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(0,0,0,.12);flex:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff;min-height:calc(100svh - 68px - 118px);min-height:max(540px,calc(100svh - 68px - 128px - 30px));display:flex;align-items:center;overflow:hidden;background:var(--deep)}
+.hero.short{min-height:max(460px,calc(72svh - 68px))}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
+.slides img.on{opacity:1;animation:drift 9s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--hero-shade) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,rgba(0,0,0,.45),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:48px;padding-bottom:48px}
+.hero h1{max-width:760px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .lead{color:#fff;opacity:.95;font-size:clamp(18px,1.6vw,22px);max-width:640px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:16px;margin-top:28px}
+.path{background:#fff;color:#1c2430;border-radius:10px;padding:22px 22px 20px;box-shadow:0 10px 30px rgba(0,0,0,.18);border-top:4px solid var(--accent)}
+.path h2{font-size:23px;margin:0 0 4px}
+.path p{font-size:16px;color:#4a4f55;margin:0 0 14px}
+.path .btn{min-height:46px;padding:10px 18px;font-size:16px}
+.path.need .btn-primary{background:var(--cta,#b4530a);color:#fff}
+.path .btn-ghost{color:var(--cta,#b4530a);border-color:var(--cta,#b4530a)}
+a[href^="tel:"]{white-space:nowrap}
+.path.give .btn-primary{background:var(--cta);color:#fff}
+.path .phone{display:block;font-size:26px;font-weight:700;color:var(--cta,#b4530a);text-decoration:none;margin:-4px 0 12px;letter-spacing:.01em}
+.dots{position:absolute;z-index:3;right:24px;bottom:20px;display:flex;gap:8px;align-items:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current="true"]{background:#fff}
+.dots .pause{width:auto;height:auto;border-radius:999px;font-size:12px;color:#fff;padding:3px 10px;margin-left:6px}
+.credit{position:absolute;z-index:3;left:24px;bottom:16px;font-size:12px;color:rgba(255,255,255,.8)}
+
+/* ---------- Stats ---------- */
+.stats{background:var(--surface);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-top:22px;padding-bottom:22px;text-align:center}
+.stat b{display:block;font-size:clamp(28px,3vw,40px);line-height:1.1;color:var(--primary);font-weight:700;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.stat span{font-size:15px;color:var(--muted)}
+.asof{font-size:13px;color:var(--muted);text-align:center;padding:0 0 12px;margin:-8px 0 0}
+
+/* ---------- Cards & grids ---------- */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px}
+.card .ico{width:36px;height:3px;background:var(--accent);margin-bottom:16px;font-size:0;overflow:hidden}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
+.photo-card{padding:0;overflow:hidden}
+.photo-card img{width:100%;height:220px;object-fit:cover}
+.photo-card .in{padding:22px 24px 24px}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.split img{border-radius:10px;width:100%;height:100%;max-height:460px;object-fit:cover}
+.tag{display:inline-block;background:var(--soft);color:var(--ink);font-weight:600;font-size:14px;border-radius:4px;border:1px solid var(--line);padding:4px 12px;margin:0 6px 8px 0}
+.note{font-size:15px;color:var(--muted);border-left:4px solid var(--accent);padding:6px 0 6px 14px;margin-top:16px}
+.urgent{background:var(--deep);color:#fff;border-radius:10px;border-left:5px solid var(--accent);padding:26px}
+.urgent a{color:#fff}
+.urgent h3{color:#fff}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;padding:24px;font-size:19px;line-height:1.45;position:relative}
+blockquote::before{content:"\201C";font-size:64px;line-height:1;color:var(--accent);display:block;height:34px}
+blockquote cite{display:block;font-style:normal;font-weight:750;color:var(--muted);font-size:15px;margin-top:12px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{counter-increment:s;display:flex;gap:14px;align-items:center}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--soft);border:2px solid var(--primary);color:var(--primary);font-weight:700;margin-bottom:0;flex:none}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.timeline .card b{display:block;font-size:28px;color:var(--primary)}
+
+/* logos */
+.logos{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.logo{background:#fff;border:1px solid var(--line);border-radius:8px;height:110px;display:grid;place-items:center;padding:12px}
+.logo img{max-height:86px;max-width:100%;object-fit:contain}
+
+/* CTA band */
+.cta{background:var(--deep);color:#fff;border-radius:12px;padding:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.cta h2{margin-bottom:8px}.cta p{margin:0;opacity:.92}
+.cta .btn-light{background:#fff;color:#1c2430}
+.cta .btn-outline-light{border-color:rgba(255,255,255,.8);color:#fff}
+
+/* footer */
+footer{background:var(--deep);color:#e9e9e9;padding:48px 0 90px;margin-top:0}
+footer a{color:#fff}
+footer .grid{grid-template-columns:2fr 1fr 1fr}
+footer h3{font-size:16px;text-transform:uppercase;letter-spacing:.1em;color:#fff}
+footer p,footer li{font-size:16px}
+footer ul{list-style:none;padding:0;margin:0}
+.fine{font-size:13px;opacity:.75;margin-top:28px}
+
+/* mobile action bar */
+.mbar{display:none}
+
+
+/* ---------- Face-aware photo crops (focus on people's faces) ---------- */
+img[data-img="group" src="images/group.jpg"]{object-position:50% 42%}
+img[data-img="serve" src="images/serve.jpg"]{object-position:55% 8%}
+img[data-img="bags" src="images/bags.jpg"]{object-position:50% 12%}
+img[data-img="kitchen" src="images/kitchen.jpg"]{object-position:45% 20%}
+img[data-img="volunteers" src="images/volunteers.jpg"]{object-position:50% 25%}
+img[data-img="team" src="images/team.jpg"]{object-position:50% 25%}
+img[data-img="award" src="images/award.jpg"]{object-position:50% 40%}
+@media (max-width:640px){
+  img[data-img="group" src="images/group.jpg"]{object-position:45% 40%}
+  img[data-img="serve" src="images/serve.jpg"]{object-position:55% 20%}
+  img[data-img="bags" src="images/bags.jpg"]{object-position:50% 15%}
+  img[data-img="kitchen" src="images/kitchen.jpg"]{object-position:45% 25%}
+}
+
+
+/* ---------- v5 additions ---------- */
+.stats .wrap.six{grid-template-columns:repeat(6,1fr)}
+.asof a{color:var(--primary);font-weight:600}
+details.more{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+details.more summary{cursor:pointer;font-weight:650;color:var(--primary)}
+details.more p{margin-top:12px;max-width:860px}
+.fig{margin:0}.fig img{border-radius:10px;width:100%;max-height:460px;object-fit:cover}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px;font-style:italic}
+.ticks{padding-left:0;list-style:none;margin:0 0 22px}
+.ticks li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:2px;background:var(--accent)}
+.board{list-style:none;padding:0;margin:0}
+.board li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.board li span{color:var(--muted)}
+.stories{display:grid;gap:22px;margin-top:30px}
+.story h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:24px}
+.story p{max-width:900px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:8px}
+/* money */
+.money-teaser{max-width:760px;margin:26px auto 0;text-align:center}
+.big-num b{display:block;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(46px,6vw,72px);line-height:1;color:var(--primary)}
+.big-num span{display:block;color:var(--muted);margin:6px 0 18px}
+.split-bar{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden;background:var(--surface)}
+.seg.prog{background:var(--primary)}.seg.adm{background:var(--accent)}
+.split-legend{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;font-size:15px;color:var(--muted);margin:12px 0 20px}
+.split-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sw-prog{background:var(--primary)}.sw-adm{background:var(--accent)}
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.chart-card .chart-sub{font-size:14px;color:var(--muted);margin:-6px 0 18px}
+.chart-card .big-num{text-align:center}
+.bar-row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 58px;align-items:center;gap:12px;padding:7px 0}
+.bar-row:hover .bar-fill{filter:brightness(1.15)}
+.bar-label{font-size:15px}
+.bar-track{height:16px;background:var(--soft);border-radius:0 4px 4px 0}
+.bar-fill{display:block;height:100%;background:var(--primary);border-radius:0 4px 4px 0}
+.bar-val{font-size:15px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl caption{text-align:left;font-weight:700;margin-bottom:6px}
+.tbl th,.tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td:last-child,.tbl th:last-child{text-align:right}
+.hero.slim{min-height:max(380px,calc(52svh - 68px))!important}
+img[data-img="founders" src="images/founders.jpg"]{object-position:50% 22%}
+img[data-img="anniv_stage" src="images/anniv_stage.jpg"]{object-position:50% 45%}
+img[data-img="anniv_cert" src="images/anniv_cert.jpg"]{object-position:50% 30%}
+@media (max-width:980px){.stats .wrap.six{grid-template-columns:repeat(3,1fr)}.fin-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.stats .wrap.six{grid-template-columns:repeat(2,1fr)}.stats .wrap.six .stat:last-child{grid-column:auto}.gallery{grid-template-columns:repeat(2,1fr)}.bar-row{grid-template-columns:1fr 52px;row-gap:4px}.bar-label{grid-column:1/-1}.hero.slim{min-height:0!important}}
+
+/* pages */
+.page{display:none}.page.active{display:block}
+
+@media (max-width:980px){
+  nav.tabs{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px;display:none}
+  nav.tabs.open{display:flex}
+  .menu-btn{display:grid}
+  .head-cta{display:none}
+  .g3,.g4,.quotes,.timeline,.steps{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .split,.cta{grid-template-columns:1fr}
+  footer .grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .bar{height:60px}.brand img{height:34px}
+  .hero{min-height:auto}
+  .hero .wrap{padding-top:28px;padding-bottom:56px}
+  .paths{grid-template-columns:1fr;gap:12px;margin-top:18px}
+  .path{padding:16px 16px 14px}
+  .path p{display:none}
+  .path .phone{font-size:24px;margin:2px 0 8px}
+  .path .btn{min-height:42px;padding:8px 14px;font-size:15px}
+  .path .row{gap:8px}
+  .hero .lead{font-size:17px}
+  h1{font-size:34px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:14px}
+  .stats .stat:last-child{grid-column:span 2}
+  .g2,.g3,.g4,.quotes,.timeline,.steps{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  section.block{padding:52px 0}
+  .cta{padding:28px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  .mbar .btn{min-height:46px;font-size:16px;padding:8px}
+  .theme-pop{right:12px}
+}
+
+/* phones: photo band on top so faces are never hidden behind text */
+@media (max-width:640px){
+  .hero,.hero.short{display:block;min-height:0!important;background:var(--deep)}
+  .hero .slides{position:relative;height:250px}
+  .hero.short .slides{height:210px}
+  .hero::after{inset:0 0 auto 0;height:250px;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent 40%)}
+  .hero.short::after{height:210px}
+  .hero .wrap{padding-top:22px;padding-bottom:26px}
+  .hero h1{text-shadow:none}
+  .dots{top:214px;bottom:auto;right:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto!important}
+  .slides img{transition:none;animation:none!important;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Helping Hands Silicon Valley home"><img data-img="logo" src="images/logo.png" alt="Helping Hands Silicon Valley"></a>
+    <nav class="tabs" id="tabs" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#get-help">Get Help</a>
+      <a href="#help-out">Help Out</a>
+      <a href="#impact">Our Impact</a>
+      <a href="#finances">Finances</a>
+      <a href="#about">About Us</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="https://www.paypal.com/donate/?hosted_button_id=ZJ63YYQD258ZE">Donate</a>
+    <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePop" title="Change colors" aria-label="Change colors"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="theme-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tabs" title="Menu" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="theme-pop" id="themePop" role="menu" aria-label="Color theme">
+    <p>Choose colors</p>
+    <button class="theme-opt" role="menuitemradio" data-t="system"><span class="sw" style="background:linear-gradient(135deg,#ffffff 50%,#12161c 50%)"></span>Match my device</button>
+    <button class="theme-opt" role="menuitemradio" data-t="classic"><span class="sw" style="background:#2c4a68"></span>Classic (navy)</button>
+    <button class="theme-opt" role="menuitemradio" data-t="sage"><span class="sw" style="background:#3b5c52"></span>Sage (green)</button>
+    <button class="theme-opt" role="menuitemradio" data-t="warm"><span class="sw" style="background:#5e4a3a"></span>Warm (taupe)</button>
+    <button class="theme-opt" role="menuitemradio" data-t="dark"><span class="sw" style="background:#12161c"></span>Dark</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =================== HOME =================== -->
+<div class="page" id="page-home">
+  <section class="hero" aria-label="Welcome">
+    <div class="slides" data-carousel>
+      <img data-img="group" src="images/group.jpg" alt="Volunteers and supporters of Helping Hands Silicon Valley gathered together">
+      <img data-img="serve" src="images/serve.jpg" alt="Volunteers handing out bags of food at a Saturday service">
+      <img data-img="bags" src="images/bags.jpg" alt="Volunteers standing behind rows of packed food bags">
+    </div>
+    <div class="wrap">
+      <div class="kicker" style="color:rgba(255,255,255,.85)">Building hope · Restoring dignity · Changing lives</div>
+      <h1>No one should face hard times alone.</h1>
+      <p class="lead">We help neighbors who are homeless, or about to lose their home, with food, supplies and a path to a safe place to live.</p>
+      <div class="paths">
+        <div class="path need">
+          <h2>I need help</h2>
+          <p>Call or email us. We will listen and help you find a way forward.</p>
+          <a class="phone" href="tel:+14086631812">408-663-1812</a>
+          <div class="row"><a class="btn btn-primary" href="#get-help">See how we help</a><a class="btn btn-ghost" href="mailto:info@helpinghandsSV.org">Email us</a></div>
+        </div>
+        <div class="path give">
+          <h2>I want to help</h2>
+          <p>Give a few hours, a gift or a meal. Every bit makes a difference.</p>
+          <div class="row" style="margin-top:6px"><a class="btn btn-primary" href="#help-out" data-go="volunteer">Volunteer</a><a class="btn btn-primary" href="#help-out" data-go="give">Donate</a><a class="btn btn-ghost" href="#help-out" data-go="partner">Partner</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="dots" data-dots></div>
+  </section>
+
+  <div class="stats" aria-label="Our impact so far">
+    <div class="wrap">
+      <div class="stat"><b>550+</b><span>People helped</span></div>
+      <div class="stat"><b>150+</b><span>Moved to shelter or a home</span></div>
+      <div class="stat"><b>20,000+</b><span>Hot meals served</span></div>
+      <div class="stat"><b>1,500+</b><span>Hygiene kits given</span></div>
+      <div class="stat"><b>370+</b><span>Weekend service days</span></div>
+    </div>
+    <p class="asof">Totals as of October 2026 · <a href="#finances">Over 90% of funds go to helping clients →</a></p>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="center"><div class="kicker">What we do</div><h2>Help today. Hope for tomorrow.</h2>
+      <p class="lead">We support people and families who are homeless or at risk of losing their home. We offer basic services, one-on-one help and links to other community resources. Lasting change starts with kindness, trust and steady support.</p></div>
+      <div class="grid g4" style="margin-top:34px">
+        <div class="card"><div class="ico"></div><h3>Quick help</h3><p>Weekly hot meals, outdoor survival gear, hygiene kits, and short motel stays during a medical crisis or bad weather.</p></div>
+        <div class="card"><div class="ico"></div><h3>Help with paperwork</h3><p>Getting help can mean a lot of red tape. Our volunteers help each person replace IDs, apply for benefits and get health care.</p></div>
+        <div class="card"><div class="ico"></div><h3>Money and housing help</h3><p>Help with rent and utility bills, rides, and finding housing, so people can stay off the streets or move indoors.</p></div>
+        <div class="card"><div class="ico"></div><h3>Speaking up</h3><p>We teach the public and city leaders about what our unhoused neighbors face, and push for solutions that work.</p></div>
+      </div>
+      <details class="more"><summary>More about how we speak up for change</summary>
+        <p>We push for proven ideas like "housing first," mobile showers and more mental health services. Our work with the city has helped lead to real results, including the Inclement Weather Hotel Pilot and the Temporary Hotel Shelter programs. The city is now working on a Safe Parking Program for people and families living in their vehicles.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap split">
+      <figure class="fig"><img data-img="anniv_stage" src="images/anniv_stage.jpg" alt="Volunteers, supporters and guests on stage at the five-year celebration" loading="lazy"><figcaption>Photo: Alfred Leung / ProBonoPhoto</figcaption></figure>
+      <div>
+        <div class="kicker">October 9, 2026</div>
+        <h2>Five years of showing up</h2>
+        <p>On October 9, 2026, we celebrated five years of showing up for our neighbors in need. What began as a small effort to help a few unhoused neighbors is now a community of volunteers, donors and partners who have helped more than 550 people.</p>
+        <p>The evening honored everyone who makes our work possible, including a special commendation for co-founder Pratima's dedication and service. We were also honored by the Santa Clara County Board of Supervisors, the City of Sunnyvale and Assemblymember Patrick Ahrens' office.</p>
+        <p><b>2025 Nonprofit of the Year</b>, named by the Sunnyvale Chamber of Commerce.</p>
+        <a class="btn btn-ghost" href="#impact">See our impact</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Where the money goes</div><h2>Your gift goes to people, not overhead</h2></div>
+      <div class="money-teaser">
+        <div class="big-num"><b>91.7%</b><span>of spending goes straight to programs for our clients</span></div>
+        <div class="split-bar" role="img" aria-label="Program expenses 91.7 percent, administrative and fundraising 8.3 percent">
+          <div class="seg prog" style="width:91.7%" title="Program expenses: 91.7%"></div><div class="seg adm" style="width:8.3%" title="Administrative and fundraising: 8.3%"></div>
+        </div>
+        <div class="split-legend"><span><i class="sw-prog"></i>Programs 91.7%</span><span><i class="sw-adm"></i>Admin and fundraising 8.3%</span></div>
+        <a class="btn btn-ghost" href="#finances">See our finances</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap">
+      <div class="center"><div class="kicker">In their words</div><h2>Behind every number is a person</h2></div>
+      <div class="quotes" style="margin-top:30px">
+        <blockquote>You gave me new hope and purpose.<cite>C.S.</cite></blockquote>
+        <blockquote>I learned what a healthy friendship is after meeting you all.<cite>M.O.</cite></blockquote>
+        <blockquote>This rental assistance is my Christmas gift without a doubt.<cite>E.G.</cite></blockquote>
+        <blockquote>I really appreciate your help and big heart.<cite>A.P.</cite></blockquote>
+      </div>
+      <p class="center" style="margin-top:24px"><a href="#impact" data-go="stories">Read our clients' stories →</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Our mission</div>
+        <h2>Helping people stand on their own again</h2>
+        <p>Our mission is to lift up the most vulnerable people in our community. We give them the support, resources and chances they need to regain their independence and thrive.</p>
+        <p>We work side by side with them through a hard system to get benefits, medical care, jobs and housing.</p>
+        <a class="btn btn-ghost" href="#about">About us</a>
+      </div>
+      <figure class="fig"><img data-img="founders" src="images/founders.jpg" alt="Co-founders of Helping Hands Silicon Valley holding a commendation at the five-year celebration" loading="lazy"><figcaption>Our founders at the five-year celebration. Photo: Alfred Leung / ProBonoPhoto</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>There is a place for you here.</h2><p>Cook, pack, serve, give or connect. One meal, one Saturday, one phone call: together, a safety net.</p></div>
+        <div class="row"><a class="btn btn-light" href="#help-out" data-go="volunteer">Volunteer</a><a class="btn btn-outline-light" href="#help-out" data-go="give">Donate</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Our partners</div><h2>We don't do this alone</h2></div>
+      <div class="logos" style="margin-top:28px" data-logos></div>
+      <p class="center" style="margin-top:22px"><a href="#about" data-go="partners">Meet our partners →</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- =================== GET HELP =================== -->
+<div class="page" id="page-get-help">
+  <section class="hero short" aria-label="Get help">
+    <div class="slides"><img class="on" data-img="kitchen" src="images/kitchen.jpg" alt="Volunteers packing fresh fruit and food"></div>
+    <div class="wrap">
+      <div class="kicker" style="color:rgba(255,255,255,.85)">Get help</div>
+      <h1>Need help? We're here for you.</h1>
+      <p class="lead">If you are homeless or might lose your home, reach out. We will listen and help you find a way forward.</p>
+      <div class="paths" style="grid-template-columns:minmax(0,560px)">
+        <div class="path need">
+          <h2>Call or email us</h2>
+          <a class="phone" href="tel:+14086631812">408-663-1812</a>
+          <div class="row"><a class="btn btn-primary" href="tel:+14086631812">Call now</a><a class="btn btn-ghost" href="mailto:info@helpinghandsSV.org">info@helpinghandsSV.org</a></div>
+          <p style="margin:12px 0 0">We reply to everyone within 24 to 48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap grid g2" style="align-items:start">
+      <div>
+        <div class="kicker">Free every Saturday</div>
+        <h2>Hot meals and supplies</h2>
+        <div class="card" style="border-left:5px solid var(--primary)">
+          <p style="font-size:20px;margin-bottom:6px"><b>Saturdays, 11:30 AM to 12:15 PM</b></p>
+          <p style="margin:0">Outside the Sunnyvale Public Library, 665 W Olive Ave, Sunnyvale</p>
+        </div>
+        <p style="margin-top:14px">We give out hot meals, snacks and hygiene kits. Clothes, shoes and camping supplies are available if you ask, while supplies last. In winter, we also hand out warm jackets.</p>
+      </div>
+      <div>
+        <div class="urgent">
+          <h3>Need a place to stay tonight?</h3>
+          <p>Call Here4You for shelter in Santa Clara County: <a href="tel:+14083852400"><b>408-385-2400</b></a></p>
+          <p style="margin:0">For other local help, call <a href="tel:211"><b>211</b></a> or visit <a href="https://www.211.org/">211.org</a>.</p>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>When you contact us, please tell us:</h3>
+          <ul><li>What is happening and what you need</li><li>The best way and time to reach you</li><li>The language you prefer</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap">
+      <div class="kicker">What we offer</div>
+      <h2>Help with what you need most</h2>
+      <div class="grid g2" style="margin-top:20px">
+        <div class="card"><h3>General support</h3><p>We help you find your way and get connected to the right services.</p></div>
+        <div class="card"><h3>Benefits and ID</h3><p>We help you apply for EBT, Medi-Cal, General Assistance and SSDI. We help replace birth certificates and Social Security cards, and we offer a fee waiver for ID card applications.</p></div>
+        <div class="card"><h3>Finding housing</h3><p>We help you look for housing and shelter.</p></div>
+        <div class="card"><h3>Other services</h3><p>We help with job searches and connect you to other services.</p></div>
+      </div>
+      <h3 style="margin-top:34px">Decided one person at a time*</h3>
+      <div class="grid g3" style="margin-top:12px">
+        <div class="card"><h3>Money help*</h3><p>Help with big bills like rent (to stop an eviction), phone and utility bills, car repairs, vet bills and funeral costs.</p></div>
+        <div class="card"><h3>Short motel stays*</h3><p>2 to 7 nights in a motel during a medical emergency, after leaving the hospital, or in bad weather.</p></div>
+        <div class="card"><h3>Rides*</h3><p>Monthly bus passes, and cab rides to important medical visits.</p></div>
+      </div>
+      <p class="note">*Money help, rides and motel stays are decided case by case. They depend on your situation, whether you qualify, and what we have available.</p>
+      <p class="note">We do not run shelters or long-term housing. We are a bridge to permanent housing, and we refer clients to housing vouchers and shelters.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="kicker">More help nearby</div>
+      <h2>Other places that can help</h2>
+      <div class="grid g3" style="margin-top:22px">
+        <div class="card"><h3>Here4You</h3><p>Emergency shelter referrals in Santa Clara County.</p><a href="tel:+14083852400">408-385-2400</a></div>
+        <div class="card"><h3>211</h3><p>Community services help line.</p><a href="tel:211">Dial 211</a> · <a href="https://www.211.org/">211.org</a></div>
+        <div class="card"><h3>Sunnyvale Community Services</h3><p>Emergency help and keeping people housed.</p><a href="https://svcommunityservices.org/">svcommunityservices.org</a></div>
+        <div class="card"><h3>City of Sunnyvale</h3><p>The city's help for people who are homeless.</p><a href="https://www.sunnyvale.ca.gov/">sunnyvale.ca.gov</a></div>
+        <div class="card"><h3>Destination: Home</h3><p>Housing and help to avoid losing your home.</p><a href="https://destinationhomesv.org/">destinationhomesv.org</a></div>
+        <div class="card"><h3>LifeMoves</h3><p>Shelter and support services.</p><a href="https://lifemoves.org/">lifemoves.org</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== HELP OUT =================== -->
+<div class="page" id="page-help-out">
+  <section class="hero short" aria-label="Help out">
+    <div class="slides"><img class="on" data-img="serve" src="images/serve.jpg" alt="Volunteers handing out bags of food"></div>
+    <div class="wrap">
+      <div class="kicker" style="color:rgba(255,255,255,.85)">Be part of the change</div>
+      <h1>You make this possible.</h1>
+      <p class="lead">Give your time, give a gift, or bring your company or community along.</p>
+      <div class="row" style="margin-top:22px">
+        <a class="btn btn-light" href="#help-out" data-go="volunteer">Volunteer</a>
+        <a class="btn btn-primary" href="#help-out" data-go="give">Donate</a>
+        <a class="btn btn-outline-light" href="#help-out" data-go="partner">Partner with us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="volunteer">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">For individuals · Give your time</div>
+        <h2>Lend a hand</h2>
+        <ul class="ticks">
+          <li>Cook meals or give food: fresh meals, healthy snacks, fruit or water</li>
+          <li>Help at our weekend outreach (Saturday service)</li>
+          <li>Put together hygiene kits and sort supplies</li>
+          <li>Help with client requests and keeping track of supplies</li>
+          <li>Help find and write grants</li>
+          <li>Share your skills: fundraising, social media, marketing, office work, working with clients, or CPA help</li>
+        </ul>
+        <div class="row"><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdTdOxwkgqjWlXQkKqaleSImX2VjckpC-YvvkB6ztWNL9GrPw/viewform">Sign up to volunteer</a><a class="btn btn-ghost" href="https://www.amazon.com/hz/wishlist/ls/ZIM4CREGNUHT/ref=nav_wishlist_lists_2?_encoding=UTF8&amp;type=wishlist">Amazon Wish List</a></div>
+      </div>
+      <img data-img="team" src="images/team.jpg" alt="Four volunteers standing together outdoors" loading="lazy">
+    </div>
+  </section>
+
+  <section class="block soft" id="give">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Donate · Fuel the work</div><h2>Every gift helps someone today</h2><p class="lead">Your gift pays for basic supplies, help with housing and one-on-one support for neighbors going through hard times.</p></div>
+      <div class="grid g4" style="margin-top:30px">
+        <div class="card"><div class="ico"></div><h3>Give online</h3><p>Give once or every month by PayPal, Venmo or credit card.</p><a class="btn btn-primary" href="https://www.paypal.com/donate/?hosted_button_id=ZJ63YYQD258ZE">Donate online</a></div>
+        <div class="card"><div class="ico"></div><h3>Give by check</h3><p>Make checks out to <b>Helping Hands Silicon Valley (HHSV)</b> and mail to:<br>839 Fife Way<br>Sunnyvale, CA 94087</p></div>
+        <div class="card"><div class="ico"></div><h3>Donor-advised fund</h3><p>Ask your fund to send a grant to Helping Hands Silicon Valley.<br><b>EIN: 86-3943566</b></p></div>
+        <div class="card"><div class="ico"></div><h3>Employer match and items</h3><p>Ask your employer to match your gift, or recommend a company grant. You can also give supplies from our <a href="https://www.amazon.com/hz/wishlist/ls/ZIM4CREGNUHT/ref=nav_wishlist_lists_2?_encoding=UTF8&amp;type=wishlist">Amazon Wish List</a>.</p></div>
+      </div>
+      <p class="note" style="max-width:860px;margin:26px auto 0">HHSV is a 501(c)(3) tax-exempt nonprofit. Gifts are tax-deductible as far as the law allows. For a receipt, email <a href="mailto:info@helpinghandsSV.org">info@helpinghandsSV.org</a>. Our Tax ID (EIN) is 86-3943566. Please ask your tax advisor about your own deductions. <a href="#finances">See how we spend our funds →</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="partner">
+    <div class="wrap">
+      <div class="center"><div class="kicker">For companies and groups · Open a door</div><h2>Partner with us</h2><p class="lead">We welcome businesses, nonprofits, schools, foundations, faith groups and community groups.</p></div>
+      <div class="grid g3" style="margin-top:30px">
+        <div class="card"><div class="ico"></div><h3>Grants and matching</h3><p>Grow your company's impact with a corporate grant or by matching employee gifts.</p></div>
+        <div class="card"><div class="ico"></div><h3>Sponsor a program</h3><p>Pay for key services directly, like our emergency motel stays.</p></div>
+        <div class="card"><div class="ico"></div><h3>Team service days</h3><p>Bring your team to build kits or help at outreach. It builds your team while serving Sunnyvale.</p></div>
+        <div class="card"><div class="ico"></div><h3>Host a drive</h3><p>Collect basic supplies at your company for our weekly service.</p></div>
+        <div class="card"><div class="ico"></div><h3>Civic and faith groups</h3><p>Service clubs, congregations and community groups are welcome to partner with us in all of these ways.</p></div>
+        <div class="card"><div class="ico"></div><h3>Let's talk</h3><p>Tell us what you have in mind.</p><a class="btn btn-ghost" href="mailto:info@helpinghandsSV.org?subject=Partnership">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== IMPACT =================== -->
+<div class="page" id="page-impact">
+  <section class="hero short" aria-label="Our impact">
+    <div class="slides"><img class="on" data-img="bags" src="images/bags.jpg" alt="Rows of packed food bags ready to hand out"></div>
+    <div class="wrap">
+      <div class="kicker" style="color:rgba(255,255,255,.85)">Our impact</div>
+      <h1>Five years. 550+ lives touched.</h1>
+      <p class="lead">Every meal, every hygiene kit, every call. Together, a safety net.</p>
+    </div>
+  </section>
+  <div class="stats" aria-label="Our impact so far">
+    <div class="wrap six">
+      <div class="stat"><b>550+</b><span>People helped</span></div>
+      <div class="stat"><b>150+</b><span>Moved to shelter or a home</span></div>
+      <div class="stat"><b>20,000+</b><span>Hot meals over 370+ weekend days</span></div>
+      <div class="stat"><b>1,500+</b><span>Hygiene kits given</span></div>
+      <div class="stat"><b>12</b><span>People helped to find jobs</span></div>
+      <div class="stat"><b>91.7%</b><span>Of spending goes to programs</span></div>
+    </div>
+    <p class="asof">Totals as of October 2026</p>
+  </div>
+
+  <section class="block" id="stories">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Client stories</div><h2>Stories of hope</h2><p class="lead">Names are shortened to protect our clients' privacy.</p></div>
+      <div class="stories">
+        <article class="card story">
+          <h3>From the sidewalk to the sidelines: Coach T</h3>
+          <p>T spent years shaping young athletes as a respected high school football coach. But a sudden eviction after knee surgery left him without a home, and HHSV first found him huddled outside the Sunnyvale Library. Our volunteers didn't just help once. They showed up three times a week, slowly building the trust that recovery needs. Seeing his potential, HHSV committed to help cover six months of his rent, giving T the stability to join a job training program. It paid off: T found his own housing and is rebuilding the career he loves.</p>
+          <p>Today, HHSV gives him a monthly bus pass so he can get to work training the next generation of young athletes. With the right support, a setback doesn't have to be the end of the story.</p>
+        </article>
+        <article class="card story">
+          <h3>Rebuilding from the ground up: Ms. P</h3>
+          <p>For more than ten years, Ms. P rented a room in Hayward and built a quiet life around her work in retail and catering. That changed when a dispute with her landlord over a rodent problem forced her out with nowhere to go. In her 70s, with arthritis and hearing loss, she began sleeping sitting up in her car, which soon had pests of its own from the food and belongings she had to keep there. Without a valid Green Card, she couldn't even look for work legally. HHSV guided her through the paperwork to replace her Green Card and Social Security card, and our volunteers rolled up their sleeves to deep-clean her car.</p>
+          <p>Now, with HHSV's help on a Section 8 application, car repairs and her job search, Ms. P is steadily taking back the independence she worked a lifetime to build.</p>
+        </article>
+        <article class="card story">
+          <h3>Getting back what was lost: M</h3>
+          <p>M and her husband once had a comfortable life, built over years of careful work. Then bad investments wiped out their savings. They ended up living in a motel room, with M caring for her husband full time. In the upheaval, M lost her Green Card, and with it the benefits they depended on. HHSV helped her apply for a new Green Card, then worked with her to restore her Social Security and caregiver benefits, key sources of income for the couple.</p>
+          <p>Today, M is getting back the stability and resources she needs to keep caring for her husband. Even after losing everything, it is possible to rebuild, piece by piece.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap">
+      <div class="center"><div class="kicker">From our clients</div><h2>In their words</h2></div>
+      <div class="grid g2" style="margin-top:28px">
+        <blockquote>This rental assistance is my Christmas gift without a doubt. And a huge relief that I will forever be grateful for. Please tell Helping Hands thank you very much.<cite>E.G.</cite></blockquote>
+        <blockquote>I learned what a healthy friendship is after meeting you all.<cite>M.O.</cite></blockquote>
+        <blockquote>You gave me new hope and purpose.<cite>C.S.</cite></blockquote>
+        <blockquote>I really appreciate your help and big heart as the organization you work for as well.<cite>A.P.</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split">
+      <figure class="fig"><img data-img="anniv_cert" src="images/anniv_cert.jpg" alt="Board members and guests holding a certificate of recognition" loading="lazy"><figcaption>Photo: Alfred Leung / ProBonoPhoto</figcaption></figure>
+      <div>
+        <div class="kicker">Awards and news</div>
+        <h2>Recognized by our community</h2>
+        <ul class="ticks">
+          <li><b>2025 Nonprofit of the Year</b>, Sunnyvale Chamber of Commerce</li>
+          <li><b>2026 five-year celebration:</b> honored by the Santa Clara County Board of Supervisors, the City of Sunnyvale and Assemblymember Patrick Ahrens' office, with a special commendation for co-founder Pratima</li>
+          <li><b>San Jose Mercury News Wishbook</b> recognition</li>
+        </ul>
+        <div class="row"><a class="btn btn-ghost" href="https://wishbook.mercurynews.com/2023-helpinghands/">Read the Wishbook story</a><a class="btn btn-ghost" href="https://www.facebook.com/helpinghandsSV/">Award photos on Facebook</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft" id="gallery">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Photo gallery</div><h2>Our community in action</h2></div>
+      <div class="gallery">
+        <img data-img="g1" src="images/g1.jpg" alt="Volunteers serving food outdoors" loading="lazy">
+        <img data-img="g2" src="images/g2.jpg" alt="Volunteers and guests at a community event" loading="lazy">
+        <img data-img="g3" src="images/g3.jpg" alt="Information table at a community event" loading="lazy">
+        <img data-img="g4" src="images/g4.jpg" alt="Event table with Helping Hands Silicon Valley banner" loading="lazy">
+        <img data-img="g5" src="images/g5.jpg" alt="Volunteers at an outdoor service" loading="lazy">
+        <img data-img="g6" src="images/g6.jpg" alt="Flowers and program from the five-year celebration" loading="lazy">
+        <img data-img="g7" src="images/g7.jpg" alt="Packed bags of food ready to give out" loading="lazy">
+        <img data-img="g8" src="images/g8.jpg" alt="Packed meals with fruit and snacks" loading="lazy">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== FINANCES =================== -->
+<div class="page" id="page-finances">
+  <section class="hero short slim" aria-label="Finances">
+    <div class="slides"><img class="on" data-img="kitchen" src="images/kitchen.jpg" alt="Volunteers packing food"></div>
+    <div class="wrap">
+      <div class="kicker" style="color:rgba(255,255,255,.85)">Financial transparency</div>
+      <h1>Over 90% of all funds go to helping clients.</h1>
+      <p class="lead">We keep costs low so your gift goes to the people who need it.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="fin-grid">
+        <div class="card chart-card">
+          <h3>How we spend our funds</h3>
+          <p class="chart-sub">Share of total spending</p>
+          <div class="big-num"><b>91.7%</b><span>goes to programs for clients</span></div>
+          <div class="split-bar" role="img" aria-label="Program expenses 91.7 percent, administrative and fundraising 8.3 percent">
+            <div class="seg prog" style="width:91.7%" title="Program expenses: 91.7%"></div><div class="seg adm" style="width:8.3%" title="Administrative and fundraising: 8.3%"></div>
+          </div>
+          <div class="split-legend"><span><i class="sw-prog"></i>Program expenses 91.7%</span><span><i class="sw-adm"></i>Administrative and fundraising 8.3%</span></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Where our money comes from</h3>
+          <p class="chart-sub">Share of total revenue, by source</p>
+          <div class="bars" data-chart="revenue"></div>
+        </div>
+      </div>
+      <div class="card chart-card" style="margin-top:22px">
+        <h3>How program money is used</h3>
+        <p class="chart-sub">Share of program expenses, by type of help</p>
+        <div class="bars" data-chart="programs"></div>
+      </div>
+      <details class="more"><summary>Show these numbers as a table</summary>
+        <div class="grid g3" style="margin-top:14px">
+          <table class="tbl"><caption>Spending</caption><tr><th>Type</th><th>Share</th></tr><tr><td>Program expenses</td><td>91.7%</td></tr><tr><td>Administrative and fundraising</td><td>8.3%</td></tr></table>
+          <table class="tbl" data-table="revenue"><caption>Revenue sources</caption></table>
+          <table class="tbl" data-table="programs"><caption>Program expenses</caption></table>
+        </div>
+      </details>
+      <p class="note">Figures from our five-year anniversary report, October 2026. Questions about our finances? Email <a href="mailto:info@helpinghandsSV.org">info@helpinghandsSV.org</a>. Tax ID (EIN): 86-3943566.</p>
+      <div class="center" style="margin-top:24px"><a class="btn btn-primary" href="#help-out" data-go="give">Donate</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== ABOUT =================== -->
+<div class="page" id="page-about">
+  <section class="hero short" aria-label="About us">
+    <div class="slides"><img class="on" data-img="group" src="images/group.jpg" alt="Volunteers and supporters gathered together"></div>
+    <div class="wrap">
+      <div class="kicker" style="color:rgba(255,255,255,.85)">About us</div>
+      <h1>Neighbors helping neighbors.</h1>
+      <p class="lead">We help people move from crisis to a safe, stable home, with care and respect.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Our story</div>
+        <h2>It started with a few meals</h2>
+        <p>Our founders, Alpana and Pratima, set out to bring meals to about 6 or 7 people living in tents in their neighborhood. With help from the local community, they gave this small group food, hygiene items and other basics.</p>
+        <p>Helping Hands Silicon Valley slowly built trust with people and brought together a community of volunteers and supporters. Our goal is to support the most vulnerable people in our community who lack food and shelter, and help them move toward standing on their own.</p>
+      </div>
+      <figure class="fig"><img data-img="founders" src="images/founders.jpg" alt="Co-founders of Helping Hands Silicon Valley holding a commendation at the five-year celebration" loading="lazy"><figcaption>Our founders at the five-year celebration, October 2026. Photo: Alfred Leung / ProBonoPhoto</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Our journey</div><h2>From quick help to a trusted friend</h2></div>
+      <div class="timeline" style="margin-top:28px">
+        <div class="card"><b>2020</b><h3>The beginning</h3><p>Neighbors came together to share basics with people in need.</p></div>
+        <div class="card"><b>2021</b><h3>Building a community</h3><p>The effort grew into an organized group.</p></div>
+        <div class="card"><b>2025</b><h3>Nonprofit of the Year</h3><p>Named by the Sunnyvale Chamber of Commerce.</p></div>
+        <div class="card"><b>2026</b><h3>Five years of service</h3><p>More than 550 people helped.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap grid g2" style="align-items:start">
+      <div>
+        <div class="kicker">Our mission</div>
+        <h2>What we work toward</h2>
+        <p>Our mission is to lift up the most vulnerable people in our community. We give them the support, resources and chances they need to regain their independence and thrive.</p>
+        <p>We work side by side with them through a hard system to get benefits, medical care, jobs and housing.</p>
+      </div>
+      <div class="card">
+        <h3>Meet the board</h3>
+        <ul class="board">
+          <li><b>Alpana Agarwal</b><span>Founder and President</span></li>
+          <li><b>Pratima Gupta</b><span>Founder and Treasurer</span></li>
+          <li><b>David Hernandez</b><span>Secretary</span></li>
+          <li><b>Neeti Khatana</b><span>Board member</span></li>
+          <li><b>Haresh Kheskani</b><span>Board member</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft" id="partners">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Our partners</div><h2>Thank you to our partners</h2>
+      <p class="lead">Our work is only possible because of our community. We value our clients, our volunteers, and our corporate, civic and nonprofit partners. Thank you.</p></div>
+      <p class="center" style="max-width:820px;margin:0 auto 24px">We team up with other groups to give our clients special services, like bicycles for getting around, free eye exams and glasses, and emergency relief. Thank you for standing with us and for investing in the dignity and stability of our unhoused neighbors.</p>
+      <div class="logos" data-logos></div>
+      <p class="center" style="margin-top:26px"><b>Fifth anniversary sponsors and supporters:</b> Sunnyvale Community Services, Zareen's Restaurants, Baramdaa Events, Sweet Symphony by PK, Fortino Winery and ProBonoPhoto.</p>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="center"><div class="kicker">Contact us</div><h2>We'd love to hear from you</h2><p class="lead">Reach out if you need help, want to get involved, or just want to connect.</p></div>
+      <div class="grid g4" style="margin-top:26px">
+        <div class="card"><h3>Phone</h3><a href="tel:+14086631812">408-663-1812</a></div>
+        <div class="card"><h3>Email</h3><a href="mailto:info@helpinghandsSV.org">info@helpinghandsSV.org</a></div>
+        <div class="card"><h3>Facebook</h3><a href="https://www.facebook.com/helpinghandsSV">facebook.com/helpinghandsSV</a></div>
+        <div class="card"><h3>Instagram</h3><a href="https://www.instagram.com/helpinghands_sv/">@helpinghands_sv</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h3>Helping Hands Silicon Valley</h3>
+        <p>Neighbors helping neighbors in Sunnyvale and Silicon Valley.</p>
+        <p><a href="tel:+14086631812">408-663-1812</a> · <a href="mailto:info@helpinghandsSV.org">info@helpinghandsSV.org</a></p>
+        <p><a href="https://www.facebook.com/helpinghandsSV">Facebook</a> · <a href="https://www.instagram.com/helpinghands_sv/">Instagram</a></p>
+      </div>
+      <div><h3>Get help</h3><ul><li><a href="#get-help">How we help</a></li><li>Saturdays 11:30 AM to 12:15 PM, Sunnyvale Public Library</li><li><a href="tel:+14083852400">Shelter tonight: 408-385-2400</a></li><li><a href="tel:211">Call 211</a></li></ul></div>
+      <div><h3>Help out</h3><ul><li><a href="#help-out" data-go="volunteer">Volunteer</a></li><li><a href="#help-out" data-go="give">Donate</a></li><li><a href="#help-out" data-go="partner">Partner with us</a></li><li><a href="#finances">Our finances</a></li><li><a href="#about" data-go="contact">Contact us</a></li></ul></div>
+    </div>
+    <p class="fine">501(c)(3) nonprofit · Tax ID (EIN) 86-3943566 · © 2026 Helping Hands Silicon Valley</p>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick actions">
+  <a class="btn btn-primary" href="tel:+14086631812">Call for help</a>
+  <a class="btn btn-ghost" href="#help-out" data-go="give">Donate</a>
+</div>
+
+<script>
+(function(){
+  /* ----- images ----- */
+  var IMGS={"anniv_cert": "images/anniv_cert.jpg", "anniv_stage": "images/anniv_stage.jpg", "award": "images/award.jpg", "bags": "images/bags.jpg", "founders": "images/founders.jpg", "group": "images/group.jpg", "kitchen": "images/kitchen.jpg", "logo": "images/logo.png", "serve": "images/serve.jpg", "team": "images/team.jpg", "volunteers": "images/volunteers.jpg", "g1": "images/g1.jpg", "g2": "images/g2.jpg", "g3": "images/g3.jpg", "g4": "images/g4.jpg", "g5": "images/g5.jpg", "g6": "images/g6.jpg", "g7": "images/g7.jpg", "g8": "images/g8.jpg"};
+  document.querySelectorAll('[data-img]').forEach(function(im){im.src=IMGS[im.dataset.img]});
+
+  /* ----- theme ----- */
+  var root=document.documentElement, pop=document.getElementById('themePop'), tb=document.getElementById('themeBtn');
+  function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('hhsv-theme',t)}catch(e){}
+    pop.querySelectorAll('.theme-opt').forEach(function(b){b.setAttribute('aria-checked',b.dataset.t===t)});}
+  var saved='system';try{saved=localStorage.getItem('hhsv-theme')||'system'}catch(e){}
+  if(['system','classic','sage','warm','dark'].indexOf(saved)<0) saved='system';
+  setTheme(saved);
+  tb.addEventListener('click',function(e){e.stopPropagation();var o=pop.classList.toggle('open');tb.setAttribute('aria-expanded',o)});
+  pop.addEventListener('click',function(e){var b=e.target.closest('.theme-opt');if(b){setTheme(b.dataset.t);pop.classList.remove('open');tb.setAttribute('aria-expanded',false)}});
+  document.addEventListener('click',function(e){if(!pop.contains(e.target)){pop.classList.remove('open');tb.setAttribute('aria-expanded',false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){pop.classList.remove('open');tb.setAttribute('aria-expanded',false)}});
+
+  /* ----- menu ----- */
+  var tabs=document.getElementById('tabs'), mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){var o=tabs.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+
+  /* ----- pages ----- */
+  var pages=['home','get-help','help-out','impact','finances','about'], pendingJump=null;
+  function show(){
+    var h=(location.hash||'#home').slice(1); if(pages.indexOf(h)<0) h='home';
+    pages.forEach(function(p){document.getElementById('page-'+p).classList.toggle('active',p===h)});
+    tabs.querySelectorAll('a').forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h);if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page')});
+    tabs.classList.remove('open');mb.setAttribute('aria-expanded',false);
+    if(pendingJump){var el=document.getElementById(pendingJump);pendingJump=null;if(el){setTimeout(function(){el.scrollIntoView()},30);return}}
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;
+    pendingJump=a.dataset.go; if(location.hash===a.getAttribute('href')){e.preventDefault();show()}});
+  window.addEventListener('hashchange',show); show();
+
+  /* ----- carousel ----- */
+  document.querySelectorAll('[data-carousel]').forEach(function(box){
+    var imgs=box.querySelectorAll('img'), dots=box.parentNode.querySelector('[data-dots]'), i=0, timer=null;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){imgs[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');
+      dots.querySelectorAll('button[data-i]').forEach(function(d){d.setAttribute('aria-current',+d.dataset.i===i)})}
+    imgs.forEach(function(_,n){var d=document.createElement('button');d.dataset.i=n;d.setAttribute('aria-label','Show photo '+(n+1));d.onclick=function(){go(n)};dots.appendChild(d)});
+    var p=document.createElement('button');p.className='pause';
+    function play(){timer=setInterval(function(){go(i+1)},6000);p.textContent='Pause';p.setAttribute('aria-label','Pause photos')}
+    function stop(){clearInterval(timer);timer=null;p.textContent='Play';p.setAttribute('aria-label','Play photos')}
+    p.onclick=function(){timer?stop():play()};dots.appendChild(p);
+    go(0); reduce?stop():play();
+  });
+
+
+  /* ----- finance charts (data from the five-year anniversary report) ----- */
+  var DATA={
+    revenue:[['Grants',38.3],['Corporations',37.1],['In-kind gifts',12.9],['Individuals',11.7]],
+    programs:[['Respite motel stays',31.6],['Transportation',22.9],['Homelessness prevention',10.8],['Survival essentials',10.4],['Food',8.0],['Supportive financial help',7.3],['Other',9.0]]
+  };
+  Object.keys(DATA).forEach(function(k){
+    var max=Math.max.apply(null,DATA[k].map(function(r){return r[1]}));
+    document.querySelectorAll('[data-chart="'+k+'"]').forEach(function(box){
+      DATA[k].forEach(function(r){
+        var row=document.createElement('div');row.className='bar-row';row.title=r[0]+': '+r[1].toFixed(1)+'%';
+        row.innerHTML='<span class="bar-label">'+r[0]+'</span><span class="bar-track"><span class="bar-fill" style="width:'+(r[1]/max*100)+'%"></span></span><span class="bar-val">'+r[1].toFixed(1)+'%</span>';
+        box.appendChild(row);
+      });
+    });
+    document.querySelectorAll('[data-table="'+k+'"]').forEach(function(t){
+      t.insertAdjacentHTML('beforeend','<tr><th>'+(k==='revenue'?'Source':'Type of help')+'</th><th>Share</th></tr>'+DATA[k].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1].toFixed(1)+'%</td></tr>'}).join(''));
+    });
+  });
+
+  /* ----- partner logos ----- */
+  var logos=[{"name": "Sunnyvale Community Services", "src": "images/partners/sunnyvale-community-services.png"}, {"name": "Supervisor Otto Lee District 3", "src": "images/partners/supervisor-otto-lee-district-3.jpg"}, {"name": "City of Sunnyvale", "src": "images/partners/city-of-sunnyvale.png"}, {"name": "WeHOPE", "src": "images/partners/wehope.jpg"}, {"name": "United Effort Organization", "src": "images/partners/united-effort-organization.jpg"}, {"name": "El Camino Healthcare District", "src": "images/partners/el-camino-healthcare-district.png"}, {"name": "Arista", "src": "images/partners/arista.jpg"}, {"name": "Rotary Club of Sunnyvale", "src": "images/partners/rotary-club-of-sunnyvale.jpg"}, {"name": "Livable Sunnyvale", "src": "images/partners/livable-sunnyvale.png"}, {"name": "HIF Housing Industry Foundation", "src": "images/partners/hif-housing-industry-foundation.png"}, {"name": "St Vincent de Paul Santa Clara County", "src": "images/partners/st-vincent-de-paul-santa-clara-county.png"}, {"name": "Bicycle Exchange Silicon Valley", "src": "images/partners/bicycle-exchange-silicon-valley.png"}, {"name": "ainak eyeglasses", "src": "images/partners/ainak-eyeglasses.jpg"}, {"name": "Destination Home", "src": "images/partners/destination-home.jpg"}];
+  document.querySelectorAll('[data-logos]').forEach(function(box){
+    logos.forEach(function(l){var d=document.createElement('div');d.className='logo';var im=document.createElement('img');im.src=l.src;im.alt=l.name;im.title=l.name;im.loading='lazy';d.appendChild(im);box.appendChild(d)});
+  });
+})();
+</script>
+</body>
+</html>
