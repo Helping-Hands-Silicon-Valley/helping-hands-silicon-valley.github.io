@@ -288,6 +288,16 @@ img[data-img="anniv_cert"]{object-position:50% 30%}
   *{scroll-behavior:auto!important}
   .slides img{transition:none;animation:none!important;transform:none}
 }
+/* Get Help: photo on the right on desktop so the contact box never covers people */
+@media (min-width:641px){
+  #page-get-help .hero .slides{left:auto;width:46%}
+  #page-get-help .hero .slides img{object-position:12% 25%!important}
+  #page-get-help .hero::after{background:linear-gradient(90deg,var(--deep) 0,var(--deep) 54%,rgba(0,0,0,0) 56.5%)}
+  #page-get-help .hero .wrap>*{max-width:min(600px,calc(56vw - 64px))}
+  #page-get-help .hero .paths{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:641px) and (max-width:900px){#page-get-help .hero .slides img{object-position:58% 25%!important}}
+@media (min-width:901px) and (max-width:1100px){#page-get-help .hero .slides img{object-position:28% 25%!important}}
 </style>
 </head>
 <body>
