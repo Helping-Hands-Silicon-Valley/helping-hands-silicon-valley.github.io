@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,11 @@
 <meta name="description" content="Helping Hands Silicon Valley helps neighbors who are homeless with food, supplies and a path to a safe place to live. Over 90% of all funds go to helping clients.">
 <link rel="icon" href="images/logo.png">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
 <style>
 /* ---------- Themes ---------- */
+:root{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
 :root,[data-theme="classic"]{
   --bg:#ffffff;--surface:#ffffff;--soft:#f4f5f7;--ink:#222a33;--muted:#5a636e;--line:#e1e4e8;
   --primary:#2c4a68;--primary-ink:#ffffff;--primary-hover:#223a52;
@@ -65,7 +68,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surfa
 .brand{display:flex;align-items:center;margin-right:auto;border-radius:10px;padding:4px 8px}
 .brand img{height:42px;width:auto}
 [data-theme="dark"] .brand{background:#fff}
-@media (prefers-color-scheme: dark){[data-theme="system"] .brand{background:#fff}}
+@media (prefers-color-scheme: dark){[data-theme="system"] .brand{background:#fff}[data-theme="system"]{color-scheme:dark}}
 nav.tabs{display:flex;gap:4px}
 nav.tabs a{padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:650;font-size:16px}
 nav.tabs a:hover{background:var(--soft)}
@@ -265,7 +268,7 @@ img[data-img="anniv_cert"]{object-position:50% 30%}
   .stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:14px}
   .stats .stat:last-child{grid-column:span 2}
   .g2,.g3,.g4,.quotes,.timeline,.steps{grid-template-columns:1fr}
-  .logos{grid-template-columns:repeat(3,1fr)}
+  .logos{grid-template-columns:repeat(2,1fr)}
   section.block{padding:52px 0}
   .cta{padding:28px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
@@ -860,11 +863,11 @@ img[data-img="anniv_cert"]{object-position:50% 30%}
 
   /* ----- theme ----- */
   var root=document.documentElement, pop=document.getElementById('themePop'), tb=document.getElementById('themeBtn');
-  function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('hhsv-theme',t)}catch(e){}
+  function setTheme(t,keep){root.setAttribute('data-theme',t);if(!keep){try{localStorage.setItem('hhsv-theme2',t)}catch(e){}}
     pop.querySelectorAll('.theme-opt').forEach(function(b){b.setAttribute('aria-checked',b.dataset.t===t)});}
-  var saved='system';try{saved=localStorage.getItem('hhsv-theme')||'system'}catch(e){}
-  if(['system','classic','sage','warm','dark'].indexOf(saved)<0) saved='system';
-  setTheme(saved);
+  var saved='classic';try{saved=localStorage.getItem('hhsv-theme2')||'classic'}catch(e){}
+  if(['system','classic','sage','warm','dark'].indexOf(saved)<0) saved='classic';
+  setTheme(saved,true);
   tb.addEventListener('click',function(e){e.stopPropagation();var o=pop.classList.toggle('open');tb.setAttribute('aria-expanded',o)});
   pop.addEventListener('click',function(e){var b=e.target.closest('.theme-opt');if(b){setTheme(b.dataset.t);pop.classList.remove('open');tb.setAttribute('aria-expanded',false)}});
   document.addEventListener('click',function(e){if(!pop.contains(e.target)){pop.classList.remove('open');tb.setAttribute('aria-expanded',false)}});
